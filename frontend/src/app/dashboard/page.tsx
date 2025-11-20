@@ -8,9 +8,17 @@ import { useRouter } from "next/navigation";
 import { CheckCircle, Clock, ArrowRight } from "lucide-react";
 
 export default function DashboardPage() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const { tasks, loading } = useTasks();
+
+  if (authLoading) {
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+      </div>
+    );
+  }
 
   if (!user) {
     router.push("/auth/login");

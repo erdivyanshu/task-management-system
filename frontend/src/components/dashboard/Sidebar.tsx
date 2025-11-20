@@ -13,7 +13,6 @@ export default function Sidebar() {
   const menu = [
     { name: "Dashboard", path: "/dashboard", icon: <LayoutDashboard size={18} /> },
     { name: "Tasks", path: "/tasks", icon: <List size={18} /> },
-    { name: "Profile", path: "/profile", icon: <User size={18} /> },
   ];
 
   return (
@@ -36,7 +35,22 @@ export default function Sidebar() {
             {item.name}
           </Link>
         ))}
+        
+        {/* Profile Button */}
+        <button
+          onClick={() => {
+            console.log("Profile button clicked - opening modal");
+            setProfileOpen(true);
+          }}
+          className="flex items-center gap-3 px-4 py-2 rounded-lg text-sm font-medium transition text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+        >
+          <User size={18} />
+          Profile
+        </button>
       </nav>
+
+      {/* Profile Modal */}
+      <ProfileModal isOpen={isProfileOpen} onClose={() => setProfileOpen(false)} />
     </div>
   );
 }

@@ -34,8 +34,8 @@ export class AuthController {
   static async refresh(req: Request, res: Response) {
     try {
       const { token } = req.body;
-      const accessToken = await authService.refreshToken(token);
-      res.json({ accessToken });
+      const { accessToken, user } = await authService.refreshToken(token);
+      res.json({ accessToken, user });
     } catch (err: any) {
       res.status(401).json({ error: err.message });
     }

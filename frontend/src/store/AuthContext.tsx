@@ -13,6 +13,7 @@ type User = { id: number; name: string; email: string } | null;
 type AuthContextType = {
   user: User;
   accessToken: string | null;
+  loading: boolean;
   login: (accessToken: string, refreshToken: string, user: User) => void;
   logout: () => void;
   setAccessToken: (token: string) => void;
@@ -37,6 +38,31 @@ export const authStore = {
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = useState<User>(null);
   const [accessToken, setAccessTokenState] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  React.useEffect(() => {
+    const restoreSession = async () => {
+      const token = getRefreshToken();
+      if (!token) {
+        setLoading(false);
+        return;
+      }
+
+      try {
+        const { data } = await api.post("/auth/refresh", { token });
+        setAccessTokenState(data.accessToken);
+        authStore.setAccessToken(data.accessToken);
+        setUser(data.user);
+      } catch (err) {
+        console.error("Session restore failed", err);
+        clearRefreshToken();
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    restoreSession();
+  }, []);
 
   const login = (token: string, refreshToken: string, user: User) => {
     setAccessTokenState(token);
@@ -65,7 +91,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, accessToken, login, logout, setAccessToken }}>
+    <AuthContext.Provider value={{ user, accessToken, loading, login, logout, setAccessToken }}>
       {children}
     </AuthContext.Provider>
   );

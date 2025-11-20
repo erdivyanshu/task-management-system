@@ -9,6 +9,6 @@ router.get("/", authMiddleware, TaskController.getAll);
 router.get("/:id", authMiddleware, TaskController.getOne);
 router.put("/:id", authMiddleware, TaskController.update);
 router.delete("/:id", authMiddleware, TaskController.delete);
-//router.patch("/:id/toggle", authMiddleware, TaskController.toggle);
+router.put("/:id/toggle", authMiddleware, TaskController.toggle);
 
 export default router;

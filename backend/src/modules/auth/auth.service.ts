@@ -92,7 +92,15 @@ class AuthService {
     const payload: any = jwt.verify(token, REFRESH_TOKEN_SECRET);
 
     // Generate new access token
-    return this.generateAccessToken(payload.userId);
+    const accessToken = this.generateAccessToken(payload.userId);
+
+    // Fetch user details to return
+    const user = await prisma.user.findUnique({
+      where: { id: payload.userId },
+      select: { id: true, name: true, email: true },
+    });
+
+    return { accessToken, user };
   }
 
   // ---------------------------

@@ -55,8 +55,9 @@ export function useTasks(initialPage = 1, initialLimit = 10) {
     await fetch();
   };
 
-  const toggle = async (id: number) => {
-    await api.patch(`/tasks/${id}/toggle`);
+  const toggle = async (id: number, status?: "pending" | "done") => {
+    const body = status ? { status } : {};
+    await api.put(`/tasks/${id}/toggle`, body);
     await fetch();
   };
 

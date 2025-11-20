@@ -104,19 +104,20 @@ export class TaskController {
     }
   }
 
-  // Toggle status between "pending" and "done"
-  // static async toggle(req: Request, res: Response) {
-  //   try {
-  //     const id = Number(req.params.id);
+  //Toggle status between "pending" and "done"
+  static async toggle(req: Request, res: Response) {
+    try {
+      const id = Number(req.params.id);
+      const { status } = req.body;
 
-  //     const task = await TaskService.toggleStatus(id, Number(req.user!));
+      const task = await TaskService.setStatus(id, Number(req.user!), status);
 
-  //     if (!task) return res.status(404).json({ error: "Task not found" });
+      if (!task) return res.status(404).json({ error: "Task not found" });
 
-  //     return res.json(task);
-  //   } catch (err) {
-  //     console.error(err);
-  //     return res.status(500).json({ error: "Failed to toggle task status" });
-  //   }
-  // }
+      return res.json(task);
+    } catch (err) {
+      console.error(err);
+      return res.status(500).json({ error: "Failed to toggle task status" });
+    }
+  }
 }
